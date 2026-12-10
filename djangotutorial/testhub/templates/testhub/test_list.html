@@ -1,0 +1,34 @@
+{% extends 'testhub/base.html' %}
+{% block title %}Список тестів{% endblock %}
+{% block content %}
+<h2>Список тестів</h2>
+
+<form method="get">
+  <input type="text" name="q" value="{{ q }}" placeholder="Пошук за назвою">
+  <button type="submit">Шукати</button>
+</form>
+<br>
+
+<table>
+  <tr><th>Назва</th><th>Ліміт часу</th><th>Кількість питань</th></tr>
+  {% for test in page_obj %}
+  <tr>
+    <td><a href="{% url 'testhub:detail' test.id %}">{{ test.title }}</a></td>
+    <td>{{ test.time_limit }} хв</td>
+    <td>{{ test.questions_count }}</td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="3">Тестів не знайдено.</td></tr>
+  {% endfor %}
+</table>
+
+<div class="pagination">
+  {% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}{% if q %}&q={{ q|urlencode }}{% endif %}">« Назад</a>
+  {% endif %}
+  <span>Сторінка {{ page_obj.number }} з {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}{% if q %}&q={{ q|urlencode }}{% endif %}">Далі »</a>
+  {% endif %}
+</div>
+{% endblock %}
